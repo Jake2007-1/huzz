@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        :root {
+            --primary-color: #ff4757;
+            --secondary-color: #ffa502;
+            --bg-gradient-start: #ffeaa7;
+            --bg-gradient-end: #fab1a0;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --text-color: #2f3542;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 700px;
+            margin: 3rem auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin: 0;
+            color: #ff4757;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-top: 0.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            border-bottom: 2px dashed #ffcccb;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .card p {
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .reasons-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .reasons-list li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        .reasons-list li::before {
+            content: "✨";
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .photo-placeholder {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: #dfe4ea;
+            margin: 0 auto 1.5rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #a4b0be;
+            font-size: 0.9rem;
+            border: 4px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .photo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 1.5rem;
+            }
+            header h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="photo-placeholder">
+                <img src="image/IMG_1581.jpeg" alt="Me" style="display: block;"> 
+            </div>
+            <h1>Hey there! 👋</h1>
+            <p>Welcome to my application for your heart.</p>
+        </header>
+
+        <section class="card">
+            <h2>About Me</h2>
+            <p>
+                Hi, my name is Jacob. I love to travel, do sport and id love to take you out 😊. I play hockey and i do MMA. I study in computer science. Im from Boucherville. Fun fact: ive lived in Switzerland. I also need a gym partner if you happenn to want.
+                I do happen to find you verry pretty so heres.
+
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>Why You Should Let Me Take You Out</h2>
+            <ul class="reasons-list">
+                <li>First guy ever to make you a website.</li>
+                <li>Refer to the first reason</li>
+                <li>I give excellent hugs.</li>
+                <li>I heard im funny, to be comfirmed</li>
+                <li>I speak a little bit of spanish</li>
+            </ul>
+        </section>
+
+        <section class="card" id="qanda">
+            <h2>Q&A</h2>
+            
+            <div style="margin-bottom: 2rem;">
+                <p style="margin: 0 0 0.5rem 0;"><strong>Q: What team sport do i play?</strong></p>
+                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <label><input type="radio" name="sport" value="wrong" onchange="checkAnswer('sport', this.value)"> Soccer</label>
+                    <label><input type="radio" name="sport" value="wrong" onchange="checkAnswer('sport', this.value)"> Baseball</label>
+                    <label><input type="radio" name="sport" value="correct" onchange="checkAnswer('sport', this.value)"> Hockey</label>
+                </div>
+                <p id="res-sport" style="margin-top: 0.5rem; font-weight: bold; height: 1.5em;"></p>
+            </div>
+            
+            <div style="margin-bottom: 2rem;">
+                <p style="margin: 0 0 0.5rem 0;"><strong>Q: Where am i from?</strong></p>
+                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <label><input type="radio" name="origin" value="wrong" onchange="checkAnswer('origin', this.value)"> Montreal.</label>
+                    <label><input type="radio" name="origin" value="correct" onchange="checkAnswer('origin', this.value)"> Boucherville.</label>
+                    <label><input type="radio" name="origin" value="wrong" onchange="checkAnswer('origin', this.value)"> Longeuil.</label>
+                </div>
+                <p id="res-origin" style="margin-top: 0.5rem; font-weight: bold; height: 1.5em;"></p>
+            </div>
+            
+            <div style="margin-bottom: 2rem;">
+                <p style="margin: 0 0 0.5rem 0;"><strong>Q: How tall am i?</strong></p>
+                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <label><input type="radio" name="height" value="correct" onchange="checkAnswer('height', this.value)"> 6 foot 2</label>
+                    <label><input type="radio" name="height" value="wrong" onchange="checkAnswer('height', this.value)"> 5 foot 10</label>
+                    <label><input type="radio" name="height" value="wrong" onchange="checkAnswer('height', this.value)"> 5 foot 11</label>
+                </div>
+                <p id="res-height" style="margin-top: 0.5rem; font-weight: bold; height: 1.5em;"></p>
+            </div>
+            
+            <div style="margin-bottom: 2rem;">
+                <p style="margin: 0 0 0.5rem 0;"><strong>Q: Will you let me take you out?</strong></p>
+                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <label><input type="radio" name="date" value="correct" onchange="checkAnswer('date', this.value)"> Yes</label>
+                    <label><input type="radio" name="date" value="correct" onchange="checkAnswer('date', this.value)"> Please take me out</label>
+                </div>
+                <p id="res-date" style="margin-top: 0.5rem; font-weight: bold; height: 1.5em;"></p>
+            </div>
+            
+            <div style="margin-bottom: 1rem;">
+                <p style="margin: 0 0 0.5rem 0;"><strong>Q: Alright then, where we going?</strong></p>
+                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <label><input type="radio" name="place" value="date" onchange="checkAnswer('place', this.value)"> Drinks</label>
+                    <label><input type="radio" name="place" value="date" onchange="checkAnswer('place', this.value)"> Drunk dinner</label>
+                    <label><input type="radio" name="place" value="date" onchange="checkAnswer('place', this.value)"> Mini putt</label>
+                    <label><input type="radio" name="place" value="date" onchange="checkAnswer('place', this.value)"> Others?</label>
+                </div>
+                <p id="res-place" style="margin-top: 0.5rem; font-weight: bold; height: 1.5em;"></p>
+            </div>
+
+        </section>
+    </div>
+
+    <footer>
+        <p>Created just for you.</p>
+        <p><a href="#qanda" style="color: var(--text-color); text-decoration: underline; opacity: 0.8;">Questions & Answers</a></p>
+    </footer>
+
+    <script>
+        function checkAnswer(questionId, value) {
+            const resultElement = document.getElementById('res-' + questionId);
+            if (value === 'correct') {
+                resultElement.textContent = 'Bravo! 🎉';
+                resultElement.style.color = '#2ed573'; // Green
+            }else if (value === 'date')
+            {
+                resultElement.textContent = 'Perfect send me what were doing on Hinge';
+                resultElement.style.color = '#2ed573'; // Green
+            }
+            else {
+                resultElement.textContent = 'Disappointing... 😔';
+                resultElement.style.color = '#ff4757'; // Red
+            }
+        }
+    </script>
+</body>
+</html>
